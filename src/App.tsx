@@ -1,10 +1,10 @@
 import { motion, useScroll, useSpring } from 'framer-motion'
 import { useRef } from 'react'
-import { CountUp, Item, Stagger, item } from './components/Anim'
+import { Item, Stagger, item } from './components/Anim'
 import { StepHead } from './components/StepHead'
 import { StepRail, STEPS } from './components/StepRail'
 import { ThemeToggle } from './components/ThemeToggle'
-import { education, experiences, interests, languages, profile, skills } from './data'
+import { education, experiences, interests, languages, profile, repos, skills } from './data'
 
 const codeLines: [string, string?][] = [
   ['const tojo = {'],
@@ -12,15 +12,8 @@ const codeLines: [string, string?][] = [
   ['  stack: ', '["Flask", "Symfony", "React"],'],
   ['  outils: ', '["Docker", "CI/CD"],'],
   ['  ville: ', '"Antananarivo",'],
-  ['  disponible: ', 'true,'],
+  ['  diplôme: ', '"Master en informatique",'],
   ['};'],
-]
-
-const stats = [
-  { n: experiences.length, label: 'expériences' },
-  { n: 3, label: 'langages' },
-  { n: education.length, label: 'diplômes' },
-  { n: languages.length, label: 'langues' },
 ]
 
 function Timeline() {
@@ -31,35 +24,33 @@ function Timeline() {
     <div className="timeline" ref={ref}>
       <span className="tl-track" />
       <motion.span className="tl-fill" style={{ scaleY }} />
-      {experiences.map((e, i) => (
+      {experiences.map((e) => (
         <Stagger key={e.company} className="tl-item" gap={0.14}>
           <motion.span className="tl-dot" variants={{ hidden: { scale: 0 }, show: { scale: 1, transition: { type: 'spring', stiffness: 300, damping: 18 } } }} />
           <Item className="card glass exp">
-            <header>
-              <div>
-                <span className="exp-step">Étape {i + 1}</span>
-                <h3>{e.role}</h3>
-                <p className="company">
-                  {e.company} <span>· {e.place}</span>
-                </p>
+              <div className="exp-meta">
+                <time>{e.period}</time>
+                <h3>{e.company}</h3>
+                <p className="company">{e.role}</p>
+                <p className="place">{e.place}</p>
               </div>
-              <time>{e.period}</time>
-            </header>
-            <Stagger className="exp-points" gap={0.16} delay={0.2}>
-              {e.points.map((p) => (
-                <motion.p key={p} variants={item}>
-                  {p}
-                </motion.p>
-              ))}
-            </Stagger>
-            <Stagger className="chips" gap={0.05} delay={0.5}>
-              {e.tags.map((t) => (
-                <motion.span key={t} className="chip" variants={{ hidden: { opacity: 0, scale: 0.7 }, show: { opacity: 1, scale: 1 } }}>
-                  {t}
-                </motion.span>
-              ))}
-            </Stagger>
-          </Item>
+              <div className="exp-body">
+                <Stagger className="exp-points" gap={0.16} delay={0.2}>
+                  {e.points.map((p) => (
+                    <motion.p key={p} variants={item}>
+                      {p}
+                    </motion.p>
+                  ))}
+                </Stagger>
+                <Stagger className="chips" gap={0.05} delay={0.5}>
+                  {e.tags.map((t) => (
+                    <motion.span key={t} className="chip" variants={{ hidden: { opacity: 0, scale: 0.7 }, show: { opacity: 1, scale: 1 } }}>
+                      {t}
+                    </motion.span>
+                  ))}
+                </Stagger>
+              </div>
+            </Item>
         </Stagger>
       ))}
     </div>
@@ -95,62 +86,56 @@ export default function App() {
         <section id="hero" className="section hero">
           <Stagger className="hero-text" gap={0.14}>
             <Item>
-              <span className="pill">
-                <i className="dot" /> Disponible pour de nouvelles missions
-              </span>
+              <span className="pill">Antananarivo, Madagascar</span>
             </Item>
             <Item>
               <h1>
-                Salut, moi c’est <span className="grad">Tojo</span>.<br />
-                Je construis le <span className="grad">backend</span> qui fait tourner vos idées.
+                Je suis <em>Tojo</em>. Je m’occupe de ce qu’on ne voit pas dans une application web : les données, les API, le déploiement.
               </h1>
             </Item>
             <Item>
-              <p className="lead">Développeur backend à Antananarivo : Flask, Symfony, API REST, Docker et CI/CD. Des solutions fiables, pensées pour les besoins réels des utilisateurs.</p>
+              <p className="lead">
+                Développeur backend, diplômé d’un Master en informatique. Je travaille surtout avec Flask et Symfony, et je suis le plus content quand un outil fait enfin à ma place le travail que l’on faisait à la main.
+              </p>
             </Item>
             <Item className="cta">
-              <a className="btn primary" href="#about">
-                Commencer la visite
+              <a className="btn primary" href="#experience">
+                Voir mon parcours
+              </a>
+              <a className="btn ghost" href="#contact">
+                Me contacter
               </a>
               <a className="btn ghost" href={profile.github} target="_blank" rel="noreferrer">
                 GitHub ↗
               </a>
             </Item>
-            <Item className="stats">
-              {stats.map((s) => (
-                <div key={s.label}>
-                  <strong>
-                    <CountUp to={s.n} />
-                  </strong>
-                  <span>{s.label}</span>
-                </div>
-              ))}
-            </Item>
           </Stagger>
 
-          <motion.div className="code glass" initial={{ opacity: 0, y: 40, rotate: 2 }} animate={{ opacity: 1, y: 0, rotate: 0 }} transition={{ duration: 0.8, delay: 0.4 }}>
-            <div className="code-bar">
-              <i /> <i /> <i /> <span>profil.ts</span>
-            </div>
-            <pre>
-              {codeLines.map(([a, b], i) => (
-                <motion.div key={i} className="code-line" initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.9 + i * 0.22 }}>
-                  <em>{i + 1}</em>
-                  <span>
-                    {a}
-                    {b && <b>{b}</b>}
-                  </span>
-                </motion.div>
-              ))}
-              <motion.span className="caret" animate={{ opacity: [1, 0, 1] }} transition={{ repeat: Infinity, duration: 1 }} />
-            </pre>
-          </motion.div>
+          <div className="hero-side">
+            <motion.div className="code glass" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.4 }}>
+              <div className="code-bar">
+                <i /> <i /> <i /> <span>profil.ts</span>
+              </div>
+              <pre>
+                {codeLines.map(([a, b], i) => (
+                  <motion.div key={i} className="code-line" initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.9 + i * 0.22 }}>
+                    <em>{i + 1}</em>
+                    <span>
+                      {a}
+                      {b && <b>{b}</b>}
+                    </span>
+                  </motion.div>
+                ))}
+                <motion.span className="caret" animate={{ opacity: [1, 0, 1] }} transition={{ repeat: Infinity, duration: 1 }} />
+              </pre>
+            </motion.div>
 
-          <a href="#about" className="scroll-hint" aria-label="Descendre">
-            <motion.span animate={{ y: [0, 8, 0] }} transition={{ repeat: Infinity, duration: 1.6 }}>
-              ↓
-            </motion.span>
-          </a>
+            <motion.div className="now card glass" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 1.4 }}>
+              <span className="tag">En ce moment · depuis nov. 2025</span>
+              <h3>{experiences[0].company}</h3>
+              <p>Une application Flask + React qui envoie automatiquement les données de LearnyBox vers Google Sheets, onglet par onglet, à la place de la saisie manuelle.</p>
+            </motion.div>
+          </div>
         </section>
 
         {/* 02 — À PROPOS */}
@@ -187,13 +172,27 @@ export default function App() {
             </Item>
             <Item className="card glass">
               <span className="tag">Centres d’intérêt</span>
-              <div className="chips">
+              <div className="chips nomt">
                 {interests.map((i) => (
                   <span key={i} className="chip">
                     {i}
                   </span>
                 ))}
               </div>
+            </Item>
+            <Item className="card glass">
+              <span className="tag">Où me trouver</span>
+              <ul className="plain">
+                <li>
+                  <strong>{profile.city}</strong>
+                  <span>Madagascar</span>
+                </li>
+                <li>
+                  <a className="link" href={`mailto:${profile.email}`}>
+                    {profile.email}
+                  </a>
+                </li>
+              </ul>
             </Item>
           </Stagger>
         </section>
@@ -232,14 +231,43 @@ export default function App() {
           </Stagger>
         </section>
 
-        {/* 05 — CONTACT */}
+        {/* 05 — GITHUB */}
+        <section id="github" className="section">
+          <StepHead n="05" eyebrow="GitHub" title="Quelques dépôts publics" />
+          <Stagger className="repo-grid" gap={0.08}>
+            {repos.map((r) => (
+              <Item key={r.name}>
+                <a className="card glass repo" href={`${profile.github}/${r.name}`} target="_blank" rel="noreferrer">
+                  <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden>
+                    <path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.5 2.5 0 0 1 2 11.5zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.5 2.5 0 0 1 4.5 9h8z" />
+                  </svg>
+                  <strong>{r.name}</strong>
+                  {r.desc && <p>{r.desc}</p>}
+                  <span className="go">Voir sur GitHub ↗</span>
+                </a>
+              </Item>
+            ))}
+          </Stagger>
+          <p className="more">
+            Le reste (projets clients, outils internes) est en privé. <a className="link" href={profile.github} target="_blank" rel="noreferrer">Tout mon profil ↗</a>
+          </p>
+        </section>
+
+        {/* 06 — CONTACT */}
         <section id="contact" className="section">
-          <StepHead n="05" eyebrow="Contact" title="Parlons de votre projet." />
-          <Stagger className="contact-wrap" gap={0.12}>
-            <Item>
-              <p className="lead">Une API à concevoir, un export à automatiser, une plateforme à déployer ? Écrivez-moi.</p>
-            </Item>
-            <div className="contact-list">
+          <StepHead n="06" eyebrow="Contact" title="Parlons de votre projet." />
+          <div className="contact-wrap">
+            <Stagger className="contact-intro" gap={0.12}>
+              <Item>
+                <p className="lead">Une API à concevoir, un export à automatiser, une plateforme à déployer ? Écrivez-moi.</p>
+              </Item>
+              <Item>
+                <a className="btn primary" href={`mailto:${profile.email}`}>
+                  Envoyer un e-mail
+                </a>
+              </Item>
+            </Stagger>
+            <Stagger className="contact-list" gap={0.1}>
               {[
                 { l: 'E-mail', v: profile.email, h: `mailto:${profile.email}` },
                 { l: 'Téléphone', v: profile.phone, h: 'tel:+261346416566' },
@@ -260,9 +288,9 @@ export default function App() {
                   )}
                 </Item>
               ))}
-            </div>
-            <footer className="foot">© {new Date().getFullYear()} {profile.name}</footer>
-          </Stagger>
+            </Stagger>
+          </div>
+          <footer className="foot">© {new Date().getFullYear()} {profile.name}</footer>
         </section>
       </main>
     </>

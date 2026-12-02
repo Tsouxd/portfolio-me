@@ -82,3 +82,15 @@ export const languages = [
 ]
 
 export const interests = ['Technologie', 'Jeux vidéo', 'Voyage']
+
+// Dépôts publics (noms réels). Ajoutez une `desc` pour chacun quand vous voulez.
+export const repos: { name: string; desc?: string }[] = [
+  { name: 'langchain_agent_ia' },
+  { name: 'db-monitor' },
+  { name: 'redac_automatisation' },
+  { name: 'date-1-synchronisation-wp-flask' },
+  { name: 'chatbot_own_files' },
+  { name: 'app_oracle_fred' },
+  { name: 'Mini-jeu-Flask' },
+  { name: 'To-Do-List-test-supabase' },
+]

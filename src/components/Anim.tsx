@@ -1,5 +1,5 @@
-import { animate, motion, useInView, type Variants } from 'framer-motion'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { motion, type Variants } from 'framer-motion'
+import type { ReactNode } from 'react'
 
 const ease = [0.22, 1, 0.36, 1] as const
 
@@ -32,14 +32,3 @@ export function Item({ children, className }: { children: ReactNode; className?:
 }
 
 /** Compteur animé de 0 à `to` quand il entre dans l'écran. */
-export function CountUp({ to }: { to: number }) {
-  const ref = useRef<HTMLSpanElement>(null)
-  const inView = useInView(ref, { once: true })
-  const [n, setN] = useState(0)
-  useEffect(() => {
-    if (!inView) return
-    const c = animate(0, to, { duration: 1.4, ease: 'easeOut', onUpdate: (v) => setN(Math.round(v)) })
-    return () => c.stop()
-  }, [inView, to])
-  return <span ref={ref}>{n}</span>
-}

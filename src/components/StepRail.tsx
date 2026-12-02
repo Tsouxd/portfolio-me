@@ -5,6 +5,7 @@ export const STEPS = [
   { id: 'about', label: 'À propos' },
   { id: 'experience', label: 'Parcours' },
   { id: 'skills', label: 'Compétences' },
+  { id: 'github', label: 'GitHub' },
   { id: 'contact', label: 'Contact' },
 ] as const
 
