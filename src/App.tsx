@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { motion, useScroll, useSpring } from 'framer-motion'
 import { Reveal } from './components/Reveal'
+import { ThemeToggle } from './components/ThemeToggle'
 import { education, experiences, interests, languages, profile, skills } from './data'
 
 const Scene = lazy(() => import('./three/Scene'))
@@ -18,6 +19,11 @@ export default function App() {
 
   return (
     <>
+      <div className="orbs" aria-hidden>
+        <span className="orb o1" />
+        <span className="orb o2" />
+        <span className="orb o3" />
+      </div>
       <motion.div className="progress" style={{ scaleX: progress }} />
 
       <Suspense fallback={null}>
@@ -35,6 +41,7 @@ export default function App() {
             </a>
           ))}
         </nav>
+        <ThemeToggle />
       </header>
 
       <main>

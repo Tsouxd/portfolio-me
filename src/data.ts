@@ -64,9 +64,9 @@ export const experiences: Experience[] = [
 ]
 
 export const skills = [
-  { group: 'Langages', color: '#3d5a7a', items: ['Python', 'JavaScript', 'PHP'] },
-  { group: 'Frameworks', color: '#d9674a', items: ['Flask', 'Symfony', 'React', 'Vue.js'] },
-  { group: 'Bases de données', color: '#7aab66', items: ['PostgreSQL', 'MySQL'] },
+  { group: 'Langages', color: '#7fa3cc', items: ['Python', 'JavaScript', 'PHP'] },
+  { group: 'Frameworks', color: '#e5826a', items: ['Flask', 'Symfony', 'React', 'Vue.js'] },
+  { group: 'Bases de données', color: '#86bd78', items: ['PostgreSQL', 'MySQL'] },
   { group: 'Outils', color: '#f2b538', items: ['Git', 'Docker', 'CI/CD', 'API REST', 'Google Cloud Console'] },
 ]
 
