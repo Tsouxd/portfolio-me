@@ -10,9 +10,16 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@types/three": "^0.187.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
     "framer-motion": "^14.14.0",
+    "nodemailer": "^10.6.2",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
@@ -22,5 +29,16 @@
     "oxlint": "^1.94.0",
     "typescript": "~7.0.2",
     "vite": "^8.4.0"
-  }
+  },
+  "description": "Portfolio de développeur backend, animé en 3D : un petit robot (« Bolt ») suit le défilement, salue, cligne des yeux et regarde le curseur. Des objets flottants représentent la stack (atome React, fiole Flask, base de données, conteneur Docker, fenêtre de code).",
+  "main": "index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tsouxd/portfolio-me.git"
+  },
+  "keywords": [],
+  "bugs": {
+    "url": "https://github.com/Tsouxd/portfolio-me/issues"
+  },
+  "homepage": "https://github.com/Tsouxd/portfolio-me#readme"
 }

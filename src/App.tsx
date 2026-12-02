@@ -1,20 +1,20 @@
 import { motion, useScroll, useSpring } from 'framer-motion'
-import { useRef } from 'react'
+import { Suspense, lazy, useRef } from 'react'
 import { Item, Stagger, item } from './components/Anim'
+import tojoPhoto from './assets/tojo.webp'
+import { ContactForm } from './components/ContactForm'
+import { Reveal } from './components/Reveal'
 import { StepHead } from './components/StepHead'
 import { StepRail, STEPS } from './components/StepRail'
 import { ThemeToggle } from './components/ThemeToggle'
-import { education, experiences, interests, languages, profile, repos, skills } from './data'
+import { ProjectCard } from './components/ProjectCard'
+import { education, experiences, interests, languages, profile, projects, skills } from './data'
 
-const codeLines: [string, string?][] = [
-  ['const tojo = {'],
-  ['  role: ', '"Développeur backend",'],
-  ['  stack: ', '["Flask", "Symfony", "React"],'],
-  ['  outils: ', '["Docker", "CI/CD"],'],
-  ['  ville: ', '"Antananarivo",'],
-  ['  diplôme: ', '"Master en informatique",'],
-  ['};'],
-]
+// Three.js est lourd : la scène 3D est chargée à part pour ne pas retarder le texte du hero.
+const RobotScene = lazy(() => import('./components/RobotScene').then((m) => ({ default: m.RobotScene })))
+
+// Lien qui ouvre directement Gmail (dans le navigateur) au lieu du logiciel de messagerie par défaut
+const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}&su=${encodeURIComponent('Contact depuis le portfolio')}`
 
 function Timeline() {
   const ref = useRef<HTMLDivElement>(null)
@@ -28,29 +28,29 @@ function Timeline() {
         <Stagger key={e.company} className="tl-item" gap={0.14}>
           <motion.span className="tl-dot" variants={{ hidden: { scale: 0 }, show: { scale: 1, transition: { type: 'spring', stiffness: 300, damping: 18 } } }} />
           <Item className="card glass exp">
-              <div className="exp-meta">
-                <time>{e.period}</time>
-                <h3>{e.company}</h3>
-                <p className="company">{e.role}</p>
-                <p className="place">{e.place}</p>
-              </div>
-              <div className="exp-body">
-                <Stagger className="exp-points" gap={0.16} delay={0.2}>
-                  {e.points.map((p) => (
-                    <motion.p key={p} variants={item}>
-                      {p}
-                    </motion.p>
-                  ))}
-                </Stagger>
-                <Stagger className="chips" gap={0.05} delay={0.5}>
-                  {e.tags.map((t) => (
-                    <motion.span key={t} className="chip" variants={{ hidden: { opacity: 0, scale: 0.7 }, show: { opacity: 1, scale: 1 } }}>
-                      {t}
-                    </motion.span>
-                  ))}
-                </Stagger>
-              </div>
-            </Item>
+            <div className="exp-meta">
+              <time>{e.period}</time>
+              <h3>{e.company}</h3>
+              <p className="company">{e.role}</p>
+              <p className="place">{e.place}</p>
+            </div>
+            <div className="exp-body">
+              <Stagger className="exp-points" gap={0.16} delay={0.2}>
+                {e.points.map((p) => (
+                  <motion.p key={p} variants={item}>
+                    {p}
+                  </motion.p>
+                ))}
+              </Stagger>
+              <Stagger className="chips" gap={0.05} delay={0.5}>
+                {e.tags.map((t) => (
+                  <motion.span key={t} className="chip" variants={{ hidden: { opacity: 0, scale: 0.7 }, show: { opacity: 1, scale: 1 } }}>
+                    {t}
+                  </motion.span>
+                ))}
+              </Stagger>
+            </div>
+          </Item>
         </Stagger>
       ))}
     </div>
@@ -68,17 +68,39 @@ export default function App() {
       <StepRail />
 
       <header className="nav">
-        <a href="#hero" className="logo">
-          <span className="logo-mark">T</span> Tojo
+        <a href="#hero" className="logo" aria-label="Tojo Manantsoa — accueil">
+          <svg className="logo-mark" viewBox="0 0 32 24" width="30" height="22" fill="none" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="M9 5 2.5 12 9 19" stroke="var(--slate)" />
+            <path d="M23 5l6.5 7L23 19" stroke="var(--green)" />
+            <path d="M18 4 14 20" stroke="var(--accent)" />
+          </svg>
+          <span className="logo-name">Tojo Manantsoa</span>
         </a>
-        <nav>
+        <nav aria-label="Navigation principale">
           {STEPS.slice(1).map((s) => (
             <a key={s.id} href={`#${s.id}`}>
               {s.label}
             </a>
           ))}
         </nav>
-        <ThemeToggle />
+        <div className="nav-actions">
+          <a className="nav-github" href={profile.cv} download="CV-Tojo-Rakotoson.pdf">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <path d="M7 10l5 5 5-5" />
+              <path d="M12 15V3" />
+            </svg>
+            <span>CV</span>
+          </a>
+          <a className="nav-github" href={profile.github} target="_blank" rel="noreferrer">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+              <path d="M9 18c-4.51 2-5-2-7-2" />
+            </svg>
+            <span>GitHub</span>
+          </a>
+          <ThemeToggle />
+        </div>
       </header>
 
       <main>
@@ -102,6 +124,9 @@ export default function App() {
               <a className="btn primary" href="#experience">
                 Voir mon parcours
               </a>
+              <a className="btn ghost" href={profile.cv} download="CV-Tojo-Rakotoson.pdf">
+                Télécharger mon CV ↓
+              </a>
               <a className="btn ghost" href="#contact">
                 Me contacter
               </a>
@@ -109,92 +134,82 @@ export default function App() {
                 GitHub ↗
               </a>
             </Item>
-          </Stagger>
-
-          <div className="hero-side">
-            <motion.div className="code glass" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.4 }}>
-              <div className="code-bar">
-                <i /> <i /> <i /> <span>profil.ts</span>
-              </div>
-              <pre>
-                {codeLines.map(([a, b], i) => (
-                  <motion.div key={i} className="code-line" initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.9 + i * 0.22 }}>
-                    <em>{i + 1}</em>
-                    <span>
-                      {a}
-                      {b && <b>{b}</b>}
-                    </span>
-                  </motion.div>
-                ))}
-                <motion.span className="caret" animate={{ opacity: [1, 0, 1] }} transition={{ repeat: Infinity, duration: 1 }} />
-              </pre>
-            </motion.div>
-
-            <motion.div className="now card glass" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 1.4 }}>
+            <Item className="now card glass">
               <span className="tag">En ce moment · depuis nov. 2025</span>
               <h3>{experiences[0].company}</h3>
               <p>Une application Flask + React qui envoie automatiquement les données de LearnyBox vers Google Sheets, onglet par onglet, à la place de la saisie manuelle.</p>
-            </motion.div>
+            </Item>
+          </Stagger>
+
+          <div className="hero-side">
+            <Suspense fallback={<div className="robot" aria-hidden />}>
+              <RobotScene />
+            </Suspense>
           </div>
         </section>
 
         {/* 02 — À PROPOS */}
         <section id="about" className="section">
           <StepHead n="02" eyebrow="À propos" title="Un développeur qui écoute avant de coder." />
-          <Stagger className="about-grid" gap={0.15}>
-            <Item className="card glass about-main">
-              <span className="tag">Profil</span>
-              <p>{profile.summary}</p>
-            </Item>
-            <Item className="card glass">
-              <span className="tag">Formation</span>
-              <ul className="plain">
-                {education.map((e) => (
-                  <li key={e.title}>
-                    <strong>{e.title}</strong>
-                    <span>
-                      {e.school} · {e.period}
+          <div className="about-layout">
+            <Reveal className="portrait glass">
+              <img src={tojoPhoto} alt="Portrait de Tojo Manantsoa" width={720} height={Math.round(720 * 884 / 864)} loading="lazy" decoding="async" />
+            </Reveal>
+            <Stagger className="about-grid" gap={0.15}>
+              <Item className="card glass about-main">
+                <span className="tag">Profil</span>
+                <p>{profile.summary}</p>
+              </Item>
+              <Item className="card glass">
+                <span className="tag">Formation</span>
+                <ul className="plain">
+                  {education.map((e) => (
+                    <li key={e.title}>
+                      <strong>{e.title}</strong>
+                      <span>
+                        {e.school} · {e.period}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </Item>
+              <Item className="card glass">
+                <span className="tag">Langues</span>
+                <ul className="plain">
+                  {languages.map((l) => (
+                    <li key={l.name}>
+                      <strong>{l.name}</strong>
+                      <span>{l.level}</span>
+                    </li>
+                  ))}
+                </ul>
+              </Item>
+              <Item className="card glass">
+                <span className="tag">Centres d’intérêt</span>
+                <div className="chips nomt">
+                  {interests.map((i) => (
+                    <span key={i} className="chip">
+                      {i}
                     </span>
+                  ))}
+                </div>
+              </Item>
+              <Item className="card glass">
+                <span className="tag">Où me trouver</span>
+                <ul className="plain">
+                  <li>
+                    <strong>{profile.city}</strong>
+                    <span>Madagascar</span>
                   </li>
-                ))}
-              </ul>
-            </Item>
-            <Item className="card glass">
-              <span className="tag">Langues</span>
-              <ul className="plain">
-                {languages.map((l) => (
-                  <li key={l.name}>
-                    <strong>{l.name}</strong>
-                    <span>{l.level}</span>
+                  <li>
+                    <a className="link" href={gmailHref} target="_blank" rel="noreferrer">
+                      {profile.email}
+                    </a>
                   </li>
-                ))}
-              </ul>
-            </Item>
-            <Item className="card glass">
-              <span className="tag">Centres d’intérêt</span>
-              <div className="chips nomt">
-                {interests.map((i) => (
-                  <span key={i} className="chip">
-                    {i}
-                  </span>
-                ))}
-              </div>
-            </Item>
-            <Item className="card glass">
-              <span className="tag">Où me trouver</span>
-              <ul className="plain">
-                <li>
-                  <strong>{profile.city}</strong>
-                  <span>Madagascar</span>
-                </li>
-                <li>
-                  <a className="link" href={`mailto:${profile.email}`}>
-                    {profile.email}
-                  </a>
-                </li>
-              </ul>
-            </Item>
-          </Stagger>
+                </ul>
+              </Item>
+            </Stagger>
+          </div>
         </section>
 
         {/* 03 — PARCOURS */}
@@ -231,25 +246,18 @@ export default function App() {
           </Stagger>
         </section>
 
-        {/* 05 — GITHUB */}
-        <section id="github" className="section">
-          <StepHead n="05" eyebrow="GitHub" title="Quelques dépôts publics" />
-          <Stagger className="repo-grid" gap={0.08}>
-            {repos.map((r) => (
-              <Item key={r.name}>
-                <a className="card glass repo" href={`${profile.github}/${r.name}`} target="_blank" rel="noreferrer">
-                  <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden>
-                    <path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.5 2.5 0 0 1 2 11.5zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.5 2.5 0 0 1 4.5 9h8z" />
-                  </svg>
-                  <strong>{r.name}</strong>
-                  {r.desc && <p>{r.desc}</p>}
-                  <span className="go">Voir sur GitHub ↗</span>
-                </a>
+        {/* 05 — PROJETS */}
+        <section id="projects" className="section">
+          <StepHead n="05" eyebrow="Projets" title="Ce que j’ai construit" />
+          <Stagger className="projects-list" gap={0.12}>
+            {projects.map((p) => (
+              <Item key={p.name}>
+                <ProjectCard project={p} />
               </Item>
             ))}
           </Stagger>
           <p className="more">
-            Le reste (projets clients, outils internes) est en privé. <a className="link" href={profile.github} target="_blank" rel="noreferrer">Tout mon profil ↗</a>
+            Le reste (projets clients, outils internes) est en privé. <a className="link" href={profile.github} target="_blank" rel="noreferrer">Mes dépôts publics sur GitHub ↗</a>
           </p>
         </section>
 
@@ -261,16 +269,14 @@ export default function App() {
               <Item>
                 <p className="lead">Une API à concevoir, un export à automatiser, une plateforme à déployer ? Écrivez-moi.</p>
               </Item>
-              <Item>
-                <a className="btn primary" href={`mailto:${profile.email}`}>
-                  Envoyer un e-mail
-                </a>
+              <Item className="contact-form-wrap">
+                <ContactForm />
               </Item>
             </Stagger>
             <Stagger className="contact-list" gap={0.1}>
               {[
-                { l: 'E-mail', v: profile.email, h: `mailto:${profile.email}` },
-                { l: 'Téléphone', v: profile.phone, h: 'tel:+261346416566' },
+                { l: 'E-mail', v: profile.email, h: gmailHref },
+                { l: 'WhatsApp', v: profile.phone, h: `https://wa.me/${profile.whatsapp}` },
                 { l: 'GitHub', v: 'github.com/Tsouxd', h: profile.github },
                 { l: 'Localisation', v: profile.city },
               ].map((c) => (

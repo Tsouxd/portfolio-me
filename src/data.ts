@@ -1,13 +1,20 @@
+import galaxie from './assets/projects/village-du-code-galaxie.webp'
+import village from './assets/projects/village-du-code-village.webp'
+import defi from './assets/projects/village-du-code-defi.webp'
+
 export const profile = {
   name: 'Tojo Manantsoa Mampionona Rakotoson',
   short: 'Tojo',
   role: 'Développeur Backend',
   email: 'tsourakotoson0@gmail.com',
   phone: '+261 34 64 16 566',
+  // numéro au format international, sans « + » ni espaces (format attendu par wa.me)
+  whatsapp: '261346416566',
   city: 'Ampahibe, Antananarivo',
   github: 'https://github.com/Tsouxd',
   summary:
     "Développeur backend diplômé d'un Master en informatique, j'ai conçu et déployé des applications web (Symfony, Python/Flask) et automatisé des échanges de données via des API. À l'aise avec Vue.js et React pour le frontend, je privilégie des solutions fiables et adaptées aux besoins réels des utilisateurs.",
+  cv: `${import.meta.env.BASE_URL}cv-tojo-rakotoson.pdf`,
 }
 
 export type Experience = {
@@ -83,14 +90,35 @@ export const languages = [
 
 export const interests = ['Technologie', 'Jeux vidéo', 'Voyage']
 
-// Dépôts publics (noms réels). Ajoutez une `desc` pour chacun quand vous voulez.
-export const repos: { name: string; desc?: string }[] = [
-  { name: 'langchain_agent_ia' },
-  { name: 'db-monitor' },
-  { name: 'redac_automatisation' },
-  { name: 'date-1-synchronisation-wp-flask' },
-  { name: 'chatbot_own_files' },
-  { name: 'app_oracle_fred' },
-  { name: 'Mini-jeu-Flask' },
-  { name: 'To-Do-List-test-supabase' },
+export type Project = {
+  name: string
+  tagline: string
+  description: string
+  highlights: string[]
+  stack: string[] // laisse [] tant que la liste n'est pas remplie : rien ne s'affiche
+  images: { src: string; alt: string; caption: string }[]
+  demo?: string // lien vers le projet en ligne
+  repo?: string // lien GitHub du projet
+}
+
+export const projects: Project[] = [
+  {
+    name: 'Le Village du Code',
+    tagline: 'Apprendre à programmer en explorant un monde 3D',
+    description:
+      "Une plateforme d'apprentissage gamifiée : on choisit un langage sur une galaxie de planètes, on explore ses villages en 3D, puis on entre dans les maisons pour résoudre des défis de code directement dans un éditeur intégré.",
+    highlights: [
+      '5 mondes (Python, JavaScript, PHP, TypeScript, Ruby) et 180 défis',
+      'Tests visibles pour s’entraîner, tests cachés vérifiés à la soumission',
+      'Points d’XP et progression sauvegardée sur le compte, retrouvée sur tous les appareils',
+    ],
+    stack: [], // ex. ['React', 'Three.js', 'Flask'] : à compléter avec la vraie stack
+    images: [
+      { src: galaxie, alt: 'La galaxie du Village du Code avec les cinq planètes-langages', caption: 'La galaxie' },
+      { src: village, alt: 'Le village de la Prairie en 3D, avec une maison et un chemin', caption: 'Un village' },
+      { src: defi, alt: 'Un défi Python avec l’énoncé, les tests visibles et l’éditeur de code', caption: 'Un défi' },
+    ],
+    // demo: 'https://...',
+    // repo: 'https://github.com/Tsouxd/...',
+  },
 ]

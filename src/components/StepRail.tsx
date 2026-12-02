@@ -17,7 +17,7 @@ export function StepRail() {
   const idx = ids.indexOf(active as (typeof ids)[number])
   return (
     <aside className="rail" aria-label="Étapes">
-      <span className="rail-fill" style={{ height: `${(idx / (ids.length - 1)) * 100}%` }} />
+      <span className="rail-fill" style={{ height: `calc((100% - 28px) * ${idx / (ids.length - 1)})` }} />
       {STEPS.map((s, i) => (
         <a key={s.id} href={`#${s.id}`} className={`rail-dot${i <= idx ? ' done' : ''}${s.id === active ? ' on' : ''}`} aria-label={s.label}>
           <b>{String(i + 1).padStart(2, '0')}</b>
