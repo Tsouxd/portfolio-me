@@ -1,6 +1,5 @@
 import { useRef } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { Environment, Lightformer } from '@react-three/drei'
 import * as THREE from 'three'
 import { Robot } from './Robot'
 import { Floaters } from './Floaters'
@@ -85,15 +84,8 @@ export default function Scene() {
       camera={{ position: [0, 0, 8], fov: 40 }}
       gl={{ alpha: true, antialias: true }}
     >
-      <ambientLight intensity={0.8} />
-      <directionalLight position={[4, 6, 5]} intensity={1.6} />
-      <pointLight position={[-4, 1, 3]} intensity={30} color="#7c5cff" />
-      <pointLight position={[4, -2, 3]} intensity={30} color="#ff8a3d" />
-      <Environment resolution={256}>
-        <Lightformer form="rect" intensity={2.5} position={[0, 5, 4]} scale={[10, 4, 1]} />
-        <Lightformer form="rect" intensity={1.5} color="#b7a8ff" position={[-5, 1, 2]} scale={[3, 6, 1]} />
-        <Lightformer form="rect" intensity={1.5} color="#ffc9a0" position={[5, 0, 2]} scale={[3, 6, 1]} />
-      </Environment>
+      <ambientLight intensity={1.6} />
+      <directionalLight position={[3, 5, 6]} intensity={2.2} />
       <Rig />
     </Canvas>
   )

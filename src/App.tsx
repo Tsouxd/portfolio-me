@@ -18,11 +18,6 @@ export default function App() {
 
   return (
     <>
-      <div className="bg" aria-hidden>
-        <span className="blob b1" />
-        <span className="blob b2" />
-        <span className="blob b3" />
-      </div>
       <motion.div className="progress" style={{ scaleX: progress }} />
 
       <Suspense fallback={null}>

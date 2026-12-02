@@ -64,10 +64,10 @@ export const experiences: Experience[] = [
 ]
 
 export const skills = [
-  { group: 'Langages', color: '#7c5cff', items: ['Python', 'JavaScript', 'PHP'] },
-  { group: 'Frameworks', color: '#ff6a3d', items: ['Flask', 'Symfony', 'React', 'Vue.js'] },
-  { group: 'Bases de données', color: '#17b890', items: ['PostgreSQL', 'MySQL'] },
-  { group: 'Outils', color: '#2f8bff', items: ['Git', 'Docker', 'CI/CD', 'API REST', 'Google Cloud Console'] },
+  { group: 'Langages', color: '#3d5a7a', items: ['Python', 'JavaScript', 'PHP'] },
+  { group: 'Frameworks', color: '#d9674a', items: ['Flask', 'Symfony', 'React', 'Vue.js'] },
+  { group: 'Bases de données', color: '#7aab66', items: ['PostgreSQL', 'MySQL'] },
+  { group: 'Outils', color: '#f2b538', items: ['Git', 'Docker', 'CI/CD', 'API REST', 'Google Cloud Console'] },
 ]
 
 export const education = [
