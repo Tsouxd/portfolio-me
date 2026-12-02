@@ -2,7 +2,7 @@
 
 Portfolio de développeur backend, animé en 3D : un petit robot (« Bolt ») suit le défilement, salue, cligne des yeux et regarde le curseur. Des objets flottants représentent la stack (atome React, fiole Flask, base de données, conteneur Docker, fenêtre de code).
 
-**Stack :** React 19 · TypeScript · Vite · Three.js (`@react-three/fiber` + `drei`) · Framer Motion
+**Stack :** React 19 · TypeScript · Vite · Framer Motion
 
 ## Lancer en local
 
