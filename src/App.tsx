@@ -19,11 +19,6 @@ export default function App() {
 
   return (
     <>
-      <div className="orbs" aria-hidden>
-        <span className="orb o1" />
-        <span className="orb o2" />
-        <span className="orb o3" />
-      </div>
       <motion.div className="progress" style={{ scaleX: progress }} />
 
       <Suspense fallback={null}>
