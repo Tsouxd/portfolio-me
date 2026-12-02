@@ -1,6 +1,7 @@
 import galaxie from './assets/projects/village-du-code-galaxie.webp'
 import village from './assets/projects/village-du-code-village.webp'
 import defi from './assets/projects/village-du-code-defi.webp'
+import personnage from './assets/projects/village-du-code-personnage.webp'
 
 export const profile = {
   name: 'Tojo Manantsoa Mampionona Rakotoson',
@@ -111,12 +112,14 @@ export const projects: Project[] = [
       '5 mondes (Python, JavaScript, PHP, TypeScript, Ruby) et 180 défis',
       'Tests visibles pour s’entraîner, tests cachés vérifiés à la soumission',
       'Points d’XP et progression sauvegardée sur le compte, retrouvée sur tous les appareils',
+      'Un héros 3D personnalisable (corpulence, peau, yeux, coiffure) avec aperçu en direct',
     ],
     stack: [], // ex. ['React', 'Three.js', 'Flask'] : à compléter avec la vraie stack
     images: [
       { src: galaxie, alt: 'La galaxie du Village du Code avec les cinq planètes-langages', caption: 'La galaxie' },
       { src: village, alt: 'Le village de la Prairie en 3D, avec une maison et un chemin', caption: 'Un village' },
       { src: defi, alt: 'Un défi Python avec l’énoncé, les tests visibles et l’éditeur de code', caption: 'Un défi' },
+      { src: personnage, alt: 'L’écran de personnalisation du héros : corpulence, peau, yeux et coiffure, avec aperçu 3D', caption: 'Ton personnage' },
     ],
     // demo: 'https://...',
     // repo: 'https://github.com/Tsouxd/...',
