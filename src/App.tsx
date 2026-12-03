@@ -142,12 +142,12 @@ export default function App() {
             </Item>
             <Item>
               <h1>
-                Je suis <em>Tojo</em>. Je m’occupe de ce qu’on ne voit pas dans une application web : les données, les API, le déploiement.
+                Je suis <em>Tojo</em>. Je construis des applications web, de la base de données à l’interface, jusqu’au déploiement.
               </h1>
             </Item>
             <Item>
               <p className="lead">
-                Développeur backend, diplômé d’un Master en informatique. Je travaille surtout avec Flask et Symfony, et je suis le plus content quand un outil fait enfin à ma place le travail que l’on faisait à la main.
+                Développeur backend, diplômé d'un Master en informatique. Je travaille surtout avec Flask et Symfony, et je réalise aussi les interfaces avec Vue.js et React. Mon plaisir : voir un outil faire à ma place le travail que l'on faisait à la main.
               </p>
             </Item>
             <Item className="cta">
