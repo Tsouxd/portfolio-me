@@ -1,5 +1,5 @@
 import { motion, useScroll, useSpring } from 'framer-motion'
-import { Suspense, lazy, useRef } from 'react'
+import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { Item, Stagger, item } from './components/Anim'
 import tojoPhoto from './assets/tojo.webp'
 import { ContactForm } from './components/ContactForm'
@@ -60,6 +60,14 @@ function Timeline() {
 export default function App() {
   const { scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 24 })
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  // Ferme le menu avec la touche Échap
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenuOpen(false)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
 
   return (
     <>
@@ -68,7 +76,7 @@ export default function App() {
       <StepRail />
 
       <header className="nav">
-        <a href="#hero" className="logo" aria-label="Tojo Manantsoa — accueil">
+        <a href="#hero" className="logo" aria-label="Tojo Manantsoa — accueil" onClick={() => setMenuOpen(false)}>
           <svg className="logo-mark" viewBox="0 0 32 24" width="30" height="22" fill="none" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="M9 5 2.5 12 9 19" stroke="var(--slate)" />
             <path d="M23 5l6.5 7L23 19" stroke="var(--green)" />
@@ -76,15 +84,15 @@ export default function App() {
           </svg>
           <span className="logo-name">Tojo Manantsoa</span>
         </a>
-        <nav aria-label="Navigation principale">
+        <nav id="menu" className={menuOpen ? 'open' : ''} aria-label="Navigation principale">
           {STEPS.slice(1).map((s) => (
-            <a key={s.id} href={`#${s.id}`}>
+            <a key={s.id} href={`#${s.id}`} onClick={() => setMenuOpen(false)}>
               {s.label}
             </a>
           ))}
         </nav>
         <div className="nav-actions">
-          <a className="nav-github" href={profile.cv} download="CV-Tojo-Rakotoson.pdf">
+          <a className="nav-github" href={profile.cv} download="CV-Tojo-Rakotoson.pdf" aria-label="Télécharger mon CV">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
               <path d="M7 10l5 5 5-5" />
@@ -92,7 +100,7 @@ export default function App() {
             </svg>
             <span>CV</span>
           </a>
-          <a className="nav-github" href={profile.github} target="_blank" rel="noreferrer">
+          <a className="nav-github" href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
               <path d="M9 18c-4.51 2-5-2-7-2" />
@@ -100,6 +108,18 @@ export default function App() {
             <span>GitHub</span>
           </a>
           <ThemeToggle />
+          <button
+            type="button"
+            className="menu-toggle"
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+            aria-expanded={menuOpen}
+            aria-controls="menu"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+              <path d={menuOpen ? 'M6 6l12 12M18 6 6 18' : 'M4 7h16M4 12h16M4 17h16'} />
+            </svg>
+          </button>
         </div>
       </header>
 
@@ -107,6 +127,16 @@ export default function App() {
         {/* 01 — ACCUEIL */}
         <section id="hero" className="section hero">
           <Stagger className="hero-text" gap={0.14}>
+            <Item>
+              <div className="step-head hero-step">
+                <span className="step-num">01</span>
+                <div>
+                  <span className="eyebrow">Accueil</span>
+                  <p className="hero-title">Bienvenue sur mon portfolio.</p>
+                  <span className="step-line" />
+                </div>
+              </div>
+            </Item>
             <Item>
               <span className="pill">Antananarivo, Madagascar</span>
             </Item>
@@ -265,35 +295,48 @@ export default function App() {
         <section id="contact" className="section">
           <StepHead n="06" eyebrow="Contact" title="Parlons de votre projet." />
           <div className="contact-wrap">
-            <Stagger className="contact-intro" gap={0.12}>
-              <Item>
-                <p className="lead">Une API à concevoir, un export à automatiser, une plateforme à déployer ? Écrivez-moi.</p>
+            <Reveal>
+              <p className="lead">Une API à concevoir, un export à automatiser, une plateforme à déployer ? Écrivez-moi.</p>
+            </Reveal>
+            <Stagger className="contact-options" gap={0.12}>
+              <Item className="contact-option contact-wa">
+                <span className="tag">Option 1 · Par WhatsApp</span>
+                <div className="card glass wa-card">
+                  <p>Pour une question rapide, discutons directement.</p>
+                  <a className="btn wa wa-direct" href={`https://wa.me/${profile.whatsapp}`} target="_blank" rel="noreferrer">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                      <path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5Z" />
+                    </svg>
+                    Discuter sur WhatsApp
+                  </a>
+                </div>
               </Item>
-              <Item className="contact-form-wrap">
+              <Item className="contact-option contact-mail">
+                <span className="tag">Option 2 · Par e-mail</span>
                 <ContactForm />
               </Item>
-            </Stagger>
-            <Stagger className="contact-list" gap={0.1}>
-              {[
-                { l: 'E-mail', v: profile.email, h: gmailHref },
-                { l: 'WhatsApp', v: profile.phone, h: `https://wa.me/${profile.whatsapp}` },
-                { l: 'GitHub', v: 'github.com/Tsouxd', h: profile.github },
-                { l: 'Localisation', v: profile.city },
-              ].map((c) => (
-                <Item key={c.l}>
-                  {c.h ? (
-                    <a className="card glass contact" href={c.h} target={c.h.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
-                      <span>{c.l}</span>
-                      <strong>{c.v}</strong>
-                    </a>
-                  ) : (
-                    <div className="card glass contact">
-                      <span>{c.l}</span>
-                      <strong>{c.v}</strong>
-                    </div>
-                  )}
-                </Item>
-              ))}
+              <Stagger className="contact-list" gap={0.1}>
+                {[
+                  { l: 'E-mail', v: profile.email, h: gmailHref },
+                  { l: 'WhatsApp', v: profile.phone, h: `https://wa.me/${profile.whatsapp}` },
+                  { l: 'GitHub', v: 'github.com/Tsouxd', h: profile.github },
+                  { l: 'Localisation', v: profile.city },
+                ].map((c) => (
+                  <Item key={c.l}>
+                    {c.h ? (
+                      <a className="card glass contact" href={c.h} target={c.h.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
+                        <span>{c.l}</span>
+                        <strong>{c.v}</strong>
+                      </a>
+                    ) : (
+                      <div className="card glass contact">
+                        <span>{c.l}</span>
+                        <strong>{c.v}</strong>
+                      </div>
+                    )}
+                  </Item>
+                ))}
+              </Stagger>
             </Stagger>
           </div>
           <footer className="foot">© {new Date().getFullYear()} {profile.name}</footer>

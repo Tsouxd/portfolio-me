@@ -68,6 +68,7 @@ button { font: inherit; color: inherit; }
 .nav-github:hover { background: var(--glass-strong); border-color: var(--accent); transform: translateY(-1px); }
 .theme-toggle { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--chip); cursor: pointer; transition: transform 0.2s, background 0.2s; }
 .theme-toggle:hover { transform: rotate(18deg); background: var(--glass-strong); }
+.menu-toggle { display: none; place-items: center; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--chip); cursor: pointer; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* Fond : grille de points discrète */
@@ -125,6 +126,10 @@ h1 em { font-style: normal; color: var(--slate); border-bottom: 3px solid var(--
 .step-num { font-size: clamp(3.6rem, 8vw, 6rem); font-weight: 800; line-height: 0.85; color: transparent; -webkit-text-stroke: 2px var(--accent); }
 .step-line { display: block; height: 3px; width: 120px; margin-top: 14px; background: var(--accent); border-radius: 3px; transform-origin: left; }
 
+.hero-step { margin-bottom: 0; }
+/* même style que les titres h2, sans concurrencer le h1 */
+.hero-title { margin-top: 6px; font-size: clamp(1.5rem, 2.6vw, 2.4rem); line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+
 /* Cartes */
 .card { padding: 22px 24px; border-radius: 22px; }
 .card p { line-height: 1.7; color: var(--muted); }
@@ -178,10 +183,16 @@ h1 em { font-style: normal; color: var(--slate); border-bottom: 3px solid var(--
 .skill-top b { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; font-size: 12px; font-family: 'JetBrains Mono', monospace; background: color-mix(in srgb, var(--c) 22%, transparent); border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); }
 
 /* Contact */
-.contact-wrap { display: grid; grid-template-columns: 0.9fr 1.3fr; gap: 40px; align-items: stretch; }
-.contact-intro { display: flex; flex-direction: column; gap: 22px; align-items: stretch; }
-.contact-form-wrap { width: 100%; }
-.contact-list { display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); gap: 16px; }
+.contact-wrap { display: flex; flex-direction: column; gap: 26px; }
+.contact-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "wa form" "info form"; grid-template-rows: auto 1fr; gap: 18px 24px; }
+.contact-wa { grid-area: wa; }
+.contact-mail { grid-area: form; }
+.contact-mail .field:has(textarea), .contact-mail textarea { flex: 1; }
+.contact-option { display: flex; flex-direction: column; min-width: 0; }
+.contact-option > .tag { align-self: flex-start; }
+.contact-option > :last-child { flex: 1; margin: 0; }
+.wa-card { display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+.contact-list { grid-area: info; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 16px; }
 .contact { display: flex; flex-direction: column; justify-content: center; gap: 6px; transition: transform 0.2s, background 0.2s; height: 100%; }
 a.contact:hover { transform: translateY(-4px); background: var(--glass-strong); }
 .contact span { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--slate); }
@@ -197,6 +208,9 @@ a.contact:hover { transform: translateY(-4px); background: var(--glass-strong); 
 button.btn { border: 0; cursor: pointer; font: inherit; font-weight: 700; }
 button.btn:disabled { opacity: 0.6; cursor: progress; transform: none; }
 .btn.wa { background: #25d366; color: #0b2e1a; box-shadow: 0 10px 28px -12px #25d366, inset 0 1px 0 rgba(255, 255, 255, 0.45); }
+/* Le bouton WhatsApp est placé hors du formulaire */
+.form-actions .btn.wa { display: none; }
+.wa-direct { display: flex; width: 100%; align-items: center; justify-content: center; gap: 10px; }
 .form-status { min-height: 1.4em; font-size: 0.92rem; line-height: 1.5; color: var(--muted); }
 .form-status.sent { color: var(--green); font-weight: 600; }
 .form-status.error { color: var(--clay); }
@@ -215,6 +229,7 @@ h1, h2, h3, .lead, .plain a, .contact strong { overflow-wrap: anywhere; }
 
 @media (max-width: 1180px) {
   .skills-grid, .repo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contact-list { grid-template-columns: minmax(0, 1fr); }
   .exp { grid-template-columns: minmax(0, 1fr); gap: 14px; }
 }
 
@@ -222,21 +237,38 @@ h1, h2, h3, .lead, .plain a, .contact strong { overflow-wrap: anywhere; }
 @media (max-width: 960px) {
   body { background-attachment: scroll; }
   .section { padding-left: 4vw; padding-right: 4vw; }
-  .section.hero, .about-layout, .contact-wrap { grid-template-columns: minmax(0, 1fr); }
+  .section.hero, .about-layout, .contact-options { grid-template-columns: minmax(0, 1fr); }
+  /* mobile : WhatsApp, puis e-mail, puis les infos */
+  .contact-options { grid-template-areas: "wa" "form" "info"; grid-template-rows: none; }
+  .contact-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .portrait { min-height: 0; aspect-ratio: 4 / 3; }
   .portrait img { object-position: 50% 16%; }
-  .contact-list { grid-template-rows: none; }
   .rail { display: none; }
 }
 
 @media (max-width: 820px) {
   .portrait { aspect-ratio: auto; height: clamp(300px, 80vw, 440px); }
-  .nav { grid-template-columns: auto 1fr auto; gap: 6px; padding: 8px 3vw; }
-  .logo-name, .nav-github span { display: none; }
-  .nav-github { display: none; }
-  .theme-toggle { width: 36px; height: 36px; }
-  .nav nav { gap: 0; width: 100%; justify-content: space-around; }
-  .nav nav a { padding: 8px 3px; font-size: 11.5px; white-space: nowrap; }
+  /* Navigation avec menu hamburger */
+  .nav { display: flex; justify-content: space-between; gap: 8px; padding: 10px 14px; }
+  .logo-name { font-size: 14px; white-space: nowrap; }
+  .nav-actions { gap: 6px; }
+  .nav-github span { display: none; }
+  .nav-github, .theme-toggle, .menu-toggle { width: 36px; height: 36px; }
+  .nav-github { justify-content: center; padding: 0; }
+  .menu-toggle { display: grid; }
+  .nav nav { position: absolute; top: calc(100% + 8px); left: auto; right: 10px; width: min(230px, calc(100vw - 20px)); justify-self: auto; flex-direction: column; padding: 8px; background: var(--bg); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.45); max-height: calc(100dvh - 76px); overflow-y: auto; transform-origin: top right;
+    /* fermé : invisible et réduit vers le bouton hamburger */
+    visibility: hidden; opacity: 0; transform: translateY(-8px) scale(0.92);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s 0.25s; }
+  .nav nav.open { visibility: visible; opacity: 1; transform: none; transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s; }
+  .nav nav a { padding: 13px 12px; font-size: 15px; opacity: 0; transform: translateX(-12px); transition: opacity 0.25s ease, transform 0.25s ease, background 0.15s, color 0.15s; }
+  .nav nav.open a { opacity: 1; transform: none; }
+  /* les liens arrivent l'un après l'autre */
+  .nav nav.open a:nth-child(1) { transition-delay: 0.05s; }
+  .nav nav.open a:nth-child(2) { transition-delay: 0.09s; }
+  .nav nav.open a:nth-child(3) { transition-delay: 0.13s; }
+  .nav nav.open a:nth-child(4) { transition-delay: 0.17s; }
+  .nav nav.open a:nth-child(5) { transition-delay: 0.21s; }
   .section { padding: 88px 4vw 36px; }
   .section.hero { padding-top: 96px; }
   .about-main { grid-column: auto; }
@@ -246,25 +278,15 @@ h1, h2, h3, .lead, .plain a, .contact strong { overflow-wrap: anywhere; }
   .step-head { gap: 14px; }
 }
 
+/* Pas d'animation du menu si l'utilisateur les a réduites */
+@media (max-width: 820px) and (prefers-reduced-motion: reduce) {
+  .nav nav, .nav nav.open, .nav nav a, .nav nav.open a { transition: none; }
+}
+
 /* ---------- Téléphones ---------- */
 @media (max-width: 640px) {
-  /* Navigation sur 2 lignes : logo + actions, puis les liens */
-  .nav {
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-areas: "logo actions" "links links";
-    gap: 6px 10px;
-    padding: 8px 12px;
-  }
-  .logo { grid-area: logo; }
-  .logo-name { display: inline; font-size: 14px; white-space: nowrap; }
-  .nav-actions { grid-area: actions; gap: 6px; }
-  .nav nav { grid-area: links; justify-self: stretch; justify-content: flex-start; min-width: 0; gap: 2px; overflow-x: auto; scrollbar-width: none; }
-  .nav nav::-webkit-scrollbar { display: none; }
-  .nav nav a { flex: 1 0 auto; text-align: center; padding: 7px 8px; font-size: 12px; }
-  .nav-actions .nav-github { display: inline-flex; justify-content: center; width: 36px; height: 36px; padding: 0; }
-
-  .section { padding: 116px 16px 24px; }
-  .section.hero { padding-top: 120px; padding-bottom: 32px; gap: 24px; }
+  .section { padding: 80px 16px 24px; }
+  .section.hero { padding-top: 84px; padding-bottom: 32px; gap: 24px; }
 
   /* Titres */
   h1 { font-size: clamp(1.5rem, 7.2vw, 1.9rem); line-height: 1.15; }
