@@ -2,6 +2,7 @@ import galaxie from './assets/projects/village-du-code-galaxie.webp'
 import village from './assets/projects/village-du-code-village.webp'
 import defi from './assets/projects/village-du-code-defi.webp'
 import personnage from './assets/projects/village-du-code-personnage.webp'
+import connexion from './assets/projects/village-du-code-connexion.webp'
 import studioPlayground from './assets/projects/agent-studio-playground.webp'
 import studioEditor from './assets/projects/agent-studio-studio.webp'
 import studioLogin from './assets/projects/agent-studio-connexion.webp'
@@ -123,6 +124,7 @@ export const projects: Project[] = [
       { src: village, alt: 'Le village de la Prairie en 3D, avec une maison et un chemin', caption: 'Un village' },
       { src: defi, alt: 'Un défi Python avec l’énoncé, les tests visibles et l’éditeur de code', caption: 'Un défi' },
       { src: personnage, alt: 'L’écran de personnalisation du héros : corpulence, peau, yeux et coiffure, avec aperçu 3D', caption: 'Ton personnage' },
+      { src: connexion, alt: 'L’écran de connexion du Village du Code, avec l’illustration des trois maisons', caption: 'Connexion' },
     ],
     // demo: 'https://...',
     // repo: 'https://github.com/Tsouxd/...',
