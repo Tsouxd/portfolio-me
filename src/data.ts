@@ -1,7 +1,9 @@
 import galaxie from './assets/projects/village-du-code-galaxie.webp'
 import village from './assets/projects/village-du-code-village.webp'
 import defi from './assets/projects/village-du-code-defi.webp'
-import personnage from './assets/projects/village-du-code-personnage.webp'
+import studioPlayground from './assets/projects/agent-studio-playground.webp'
+import studioEditor from './assets/projects/agent-studio-studio.webp'
+import studioLogin from './assets/projects/agent-studio-connexion.webp'
 
 export const profile = {
   name: 'Tojo Manantsoa Mampionona Rakotoson',
@@ -112,16 +114,33 @@ export const projects: Project[] = [
       '5 mondes (Python, JavaScript, PHP, TypeScript, Ruby) et 180 défis',
       'Tests visibles pour s’entraîner, tests cachés vérifiés à la soumission',
       'Points d’XP et progression sauvegardée sur le compte, retrouvée sur tous les appareils',
-      'Un héros 3D personnalisable (corpulence, peau, yeux, coiffure) avec aperçu en direct',
     ],
     stack: [], // ex. ['React', 'Three.js', 'Flask'] : à compléter avec la vraie stack
     images: [
       { src: galaxie, alt: 'La galaxie du Village du Code avec les cinq planètes-langages', caption: 'La galaxie' },
       { src: village, alt: 'Le village de la Prairie en 3D, avec une maison et un chemin', caption: 'Un village' },
       { src: defi, alt: 'Un défi Python avec l’énoncé, les tests visibles et l’éditeur de code', caption: 'Un défi' },
-      { src: personnage, alt: 'L’écran de personnalisation du héros : corpulence, peau, yeux et coiffure, avec aperçu 3D', caption: 'Ton personnage' },
     ],
     // demo: 'https://...',
     // repo: 'https://github.com/Tsouxd/...',
+  },
+  {
+    name: 'LangChain AI Agent Studio',
+    tagline: 'Créer, configurer et tester ses propres agents IA',
+    description:
+      "Une plateforme pour concevoir des agents IA branchés sur Gemini : on définit son rôle, son modèle et ses outils dans le Studio, puis on le teste en direct dans un Playground de chat où l'on suit chaque appel d'outil en temps réel.",
+    highlights: [
+      'Deux modes : agent conversationnel (ReAct) ou agent autonome qui planifie en plusieurs étapes et demande validation avant le rapport final',
+      'Outils LangChain intégrés : scraping et crawl de sites web, calculatrice, date courante, et agents modèles prêts à l’emploi',
+      'Pool de 10 clés Gemini en rotation, avec bascule automatique de clé ou de modèle en cas de quota dépassé',
+      'Réponses en streaming (SSE), authentification sécurisée et limitation de débit',
+    ],
+    stack: ['FastAPI', 'LangChain', 'LangGraph', 'Gemini', 'PostgreSQL', 'React', 'TypeScript'],
+    images: [
+      { src: studioPlayground, alt: 'Le Playground du LangChain AI Agent Studio avec un agent autonome de veille web', caption: 'Le Playground' },
+      { src: studioEditor, alt: 'Le Studio : formulaire de création d’un agent avec modèle, température et outils', caption: 'Le Studio' },
+      { src: studioLogin, alt: 'L’écran de connexion du LangChain AI Agent Studio', caption: 'Connexion' },
+    ],
+    repo: 'https://github.com/Tsouxd/langchain_agent_ia',
   },
 ]
